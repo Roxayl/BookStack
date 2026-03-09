@@ -31,6 +31,10 @@ Route::get('pages/{id}/export/pdf', [ExportControllers\PageExportApiController::
 Route::get('pages/{id}/export/plaintext', [ExportControllers\PageExportApiController::class, 'exportPlainText']);
 Route::get('pages/{id}/export/markdown', [ExportControllers\PageExportApiController::class, 'exportMarkdown']);
 Route::get('pages/{id}/export/zip', [ExportControllers\PageExportApiController::class, 'exportZip']);
+Route::get('pages/{id}/sections', [EntityControllers\PageSectionApiController::class, 'list']);
+Route::get('pages/{id}/sections/{sectionId}', [EntityControllers\PageSectionApiController::class, 'read']);
+Route::put('pages/{id}/sections/{sectionId}', [EntityControllers\PageSectionApiController::class, 'update']);
+Route::delete('pages/{id}/sections/{sectionId}', [EntityControllers\PageSectionApiController::class, 'delete']);
 
 Route::get('chapters', [EntityControllers\ChapterApiController::class, 'list']);
 Route::post('chapters', [EntityControllers\ChapterApiController::class, 'create']);
